@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["version", "voices"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "updatedAt": { "type": "string" },
+    "voices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "provider", "providerVoiceId", "contentType"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "provider": { "enum": ["finevoice", "fish", "acgn"] },
+          "providerVoiceId": { "type": "string", "minLength": 1 },
+          "contentType": { "enum": ["celebrity", "human", "anime"] },
+          "avatar": { "type": "string" },
+          "description": { "type": "string" },
+          "sourceCategory": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
+
