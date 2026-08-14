@@ -40,6 +40,8 @@ def build(source):
                 "avatar": str(item.get("img", "") or ""),
                 "description": str(item.get("desc", "") or ""),
                 "sourceCategory": display_category,
+                "enabled": False,
+                "sortOrder": 0,
             })
     return {
         "version": 1,

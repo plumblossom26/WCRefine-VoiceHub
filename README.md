@@ -21,11 +21,12 @@ WCRefine 的公共音色目录仓库。应用通过 `contentType` 展示明星�
   "contentType": "human",
   "avatar": "https://...",
   "description": "",
-  "sourceCategory": "Fish音色"
+  "sourceCategory": "Fish音色",
+  "enabled": false,
+  "sortOrder": 0
 }
 ```
 
 反代、缓存和 TTS 路由已迁移至 [WCRefine-VoiceGateway](https://github.com/plumblossom26/WCRefine-VoiceGateway)。
 
 数据来源与处理规则见 [`SOURCES.md`](SOURCES.md)。
-
