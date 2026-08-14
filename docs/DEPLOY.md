@@ -69,4 +69,4 @@ API Key：PROXY_TOKEN
 
 插件会调用 `POST /v1/audio/speech`。公共目录使用 `GET /v1/audio/voice/catalog`，用户自己的克隆音色使用 `GET /v1/audio/voice/list`。
 
-当前 Fish 的目录、合成、克隆、列表和删除链路已接入；FV、原神目录已提供，合成适配器后续接入。
+当前 Fish 的目录、合成、克隆、列表和删除链路已接入；FV、原神、日漫目录已提供，合成适配器后续接入。

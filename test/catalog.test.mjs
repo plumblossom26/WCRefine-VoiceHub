@@ -8,4 +8,8 @@ test("catalog supports category and keyword filtering", () => {
   assert.ok(result.items.every((voice) => voice.contentType === "anime"));
   assert.ok(result.items.every((voice) => voice.sourceCategory === "原神音色"));
   assert.ok(result.items.some((voice) => voice.name.includes("纳西妲")));
+
+  const anime = filterCatalog(new URL("http://localhost/v1/audio/voice/catalog?contentType=anime&q=鸣人&limit=10"));
+  assert.ok(anime.items.some((voice) => voice.name.includes("鸣人")));
+  assert.ok(anime.items.every((voice) => voice.sourceCategory === "日漫音色"));
 });

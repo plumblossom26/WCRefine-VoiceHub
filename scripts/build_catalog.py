@@ -17,8 +17,14 @@ def build(source):
     seen = set()
     for category, (provider, content_type, display_category) in GROUPS.items():
         for item in source.get(category, {}).get("list", []):
-            if category == "原神音色" and item.get("desc") != "原神":
-                continue
+            if category == "原神音色":
+                description = str(item.get("desc", ""))
+                if description == "原神":
+                    display_category = "原神音色"
+                elif "日漫" in description:
+                    display_category = "日漫音色"
+                else:
+                    continue
             provider_id = str(item.get("vid", "")).strip()
             name = str(item.get("name", "")).strip()
             voice_id = f"{provider}:{provider_id}"
