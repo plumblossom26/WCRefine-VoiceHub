@@ -6,17 +6,19 @@ from pathlib import Path
 
 
 GROUPS = {
-    "FV音色": ("finevoice", "celebrity"),
-    "Fish音色": ("fish", "human"),
-    "原神音色": ("acgn", "anime"),
+    "FV音色": ("finevoice", "celebrity", "FV音色"),
+    "Fish音色": ("fish", "human", "Fish音色"),
+    "原神音色": ("acgn", "anime", "原神音色"),
 }
 
 
 def build(source):
     voices = []
     seen = set()
-    for category, (provider, content_type) in GROUPS.items():
+    for category, (provider, content_type, display_category) in GROUPS.items():
         for item in source.get(category, {}).get("list", []):
+            if category == "原神音色" and item.get("desc") != "原神":
+                continue
             provider_id = str(item.get("vid", "")).strip()
             name = str(item.get("name", "")).strip()
             voice_id = f"{provider}:{provider_id}"
@@ -31,7 +33,7 @@ def build(source):
                 "contentType": content_type,
                 "avatar": str(item.get("img", "") or ""),
                 "description": str(item.get("desc", "") or ""),
-                "sourceCategory": category,
+                "sourceCategory": display_category,
             })
     return {
         "version": 1,
@@ -51,4 +53,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

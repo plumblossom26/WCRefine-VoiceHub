@@ -1,6 +1,6 @@
 # WCRefine VoiceHub
 
-WCRefine 的独立音色目录与语音网关。首版目录只收录 FV、Fish、原神三组音色，客户端统一按 `contentType` 显示为明星、真人、二次元。
+WCRefine 的独立音色目录与语音网关。首版目录只收录 FV、Fish、原神三组音色，客户端统一按 `contentType` 显示为明星、真人、二次元。原神组只保留来源中明确标记为“原神”的条目，不混入星铁、崩坏、鸣潮和其他动漫音色。
 
 ## 接口
 
@@ -50,3 +50,4 @@ docker run --rm -p 8787:8787 --env-file .env wcrefine-voice-hub
 
 密钥只通过服务器环境变量注入。FV、原神首版提供目录数据；对应合成适配器在接口稳定后接入，Fish 合成链路可直接使用。
 
+完整部署步骤见 [`docs/DEPLOY.md`](docs/DEPLOY.md)。
